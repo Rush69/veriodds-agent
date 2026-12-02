@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriOdds Agent — Mispriced-Market Flags</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>VeriOdds Agent <span class="sub">— mispriced-market flags</span></h1>
+    <p class="tagline">An AI agent layer on VeriOdds (Solana prediction markets) that polls
+      CoinGecko prices, scores live markets for mispricing, and flags + explains them.
+      Read-only demo — no trades executed.</p>
+    <div id="prices" class="prices" aria-label="Live CoinGecko prices"></div>
+    <div class="meta">
+      <span id="generatedAt">Loading…</span>
+      <span id="summary" class="summary"></span>
+      <span id="freshness" class="freshness"></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="sampleBanner" class="banner sample" hidden>
+    <strong>SAMPLE DATA</strong> — the agent has not written its output yet.
+    These flags use real VeriOdds devnet markets with illustrative scorer values.
+    Run the agent to replace them with live scores:
+    <code>npx tsx agent/run-agent.ts --once</code>
+  </div>
+
+  <div id="noData" class="banner nodata" hidden>
+    <strong>No data yet.</strong> The agent has not produced any flags.
+    Run it once to generate the data files, then reload this page:
+    <code>npx tsx agent/run-agent.ts --once</code>
+  </div>
+
+  <div id="loadError" class="banner error" hidden></div>
+
+  <section id="flagsSection" aria-label="Flagged markets">
+    <h2>Flagged markets <span id="flagCount" class="count"></span></h2>
+    <div id="flagsEmpty" class="empty" hidden>No mispriced markets right now.</div>
+    <div id="flags" class="flags"></div>
+  </section>
+
+  <section aria-label="All scored markets">
+    <h2>All scored markets <span id="marketCount" class="count"></span></h2>
+    <p class="hint">Flagged markets first, then by divergence. Implied YES comes from the
+      market's YES/NO pools; fair YES is the price-implied probability from the
+      CoinGecko spot price at scoring time.</p>
+    <div class="table-scroll">
+      <table id="marketsTable">
+        <thead>
+          <tr>
+            <th>Market</th><th>Asset</th><th>Threshold</th><th>Status</th>
+            <th>Implied YES</th><th>Fair YES</th><th>Divergence</th><th>Flagged</th>
+          </tr>
+        </thead>
+        <tbody id="marketsBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Data by CoinGecko API</strong></p>
+    <p>VeriOdds markets read from Solana devnet — read-only demo, no trades executed.</p>
+    <p class="muted">Program <code>CcWqqUbEEiVEjFivCseF8jJHsYeZYP3AnDQsBjXdfTYs</code> (audit-market, devnet) ·
+      Solana Long Tail hackathon (Superteam + CoinGecko, AI-agents track)</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

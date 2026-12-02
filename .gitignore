@@ -1,0 +1,6 @@
+# Never commit these.
+node_modules/
+.env
+agent/.env
+*.log
+.DS_Store

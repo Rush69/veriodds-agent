@@ -1,0 +1,66 @@
+{
+  "sample": true,
+  "sampleNote": "SAMPLE DATA \u2014 illustrative scorer values built on REAL devnet markets (live read 2026-12-02). Replace with agent/flags.json from Slice C.",
+  "generatedAt": "2026-12-02T05:47:17.894Z",
+  "prices": {
+    "solana": {
+      "usd": 72.46,
+      "usd_24h_change": -1.33
+    },
+    "bitcoin": {
+      "usd": 59955,
+      "usd_24h_change": -0.95
+    },
+    "ethereum": {
+      "usd": 1670.92,
+      "usd_24h_change": -1.73
+    }
+  },
+  "flags": [
+    {
+      "market": "6c1GnSVtc8LPPjfAHcXSiAubDps3cATK2Ejnw357FV8T",
+      "asset": "SOL",
+      "thresholdUsd": 73.33,
+      "mode": "retrospective",
+      "impliedYes": 0.4,
+      "fairYes": 0.85,
+      "divergence": 0.45,
+      "direction": "YES_UNDERPRICED",
+      "explanation": "This market resolved YES, but while it was live the order flow priced YES at only 40% even though the CoinGecko spot price sat well above the $73.33 threshold. The 45-point gap means YES was underpriced \u2014 a buyer paying 40 cents for a share worth about 85 cents on price-implied odds.",
+      "status": "resolvedYes",
+      "endsAt": "2026-12-01T11:43:21.000Z"
+    },
+    {
+      "market": "7JL13Rt86MKDCZbgF4kJmHbFyTXtFoPudj7p3MHthkFt",
+      "asset": "SOL",
+      "thresholdUsd": 66.02019245,
+      "mode": "retrospective",
+      "impliedYes": 0.55,
+      "fairYes": 0.92,
+      "divergence": 0.37,
+      "direction": "YES_UNDERPRICED",
+      "explanation": "The proof market resolved YES at $66.02, yet YES traded at just 55% while the spot price was comfortably above the threshold for the whole window. Price-implied fair odds were about 92%, so YES was underpriced by 37 points.",
+      "status": "resolvedYes",
+      "endsAt": "2026-12-01T05:20:15.000Z"
+    },
+    {
+      "market": "9inbDzZ7YatKhnQ5XuukaFdFrqKsMA2twDDQZQknVAZf",
+      "asset": "BTC",
+      "thresholdUsd": 59555.51230153,
+      "mode": "retrospective",
+      "impliedYes": 0.5,
+      "fairYes": 0.72,
+      "divergence": 0.22,
+      "direction": "YES_UNDERPRICED",
+      "explanation": "BTC ended above the $59,555.51 threshold, but with no live order flow the market sat at the 50% fallback price. Price-implied fair odds were about 72%, so YES was underpriced by 22 points at expiry.",
+      "status": "ended",
+      "endsAt": "2026-11-28T07:55:25.000Z"
+    }
+  ],
+  "summary": {
+    "total": 31,
+    "flagged": 3,
+    "live": 0,
+    "retrospective": 3
+  }
+}

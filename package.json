@@ -1,0 +1,21 @@
+{
+  "name": "solana-long-tail",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AI agent layer on VeriOdds (Solana Long Tail hackathon, Superteam + CoinGecko, AI-agents track). Read-only devnet reader + CoinGecko client.",
+  "scripts": {
+    "read-markets": "tsx veriodds-read/read-markets.ts",
+    "spike-coingecko": "tsx agent/spike-coingecko.ts",
+    "agent": "tsx agent/run-agent.ts --once",
+    "agent-loop": "tsx agent/run-agent.ts --loop"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0",
+    "bs58": "^6.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
